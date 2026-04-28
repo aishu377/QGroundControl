@@ -484,3 +484,8 @@ int MAVLinkProtocol::getSystemId() const
 {
     return SettingsManager::instance()->mavlinkSettings()->gcsMavlinkSystemID()->rawValue().toInt();
 }
+void MAVLinkProtocol::stopAndSaveLog()
+{
+    _vehicleWasArmed = true;  
+    _stopLogging();
+}

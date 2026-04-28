@@ -104,5 +104,6 @@ qt_add_qml_module(AppSettingsModule
         SettingsPage.qml
         TcpSettings.qml
         UdpSettings.qml
+	LoginPage.qml
     NO_PLUGIN
 )

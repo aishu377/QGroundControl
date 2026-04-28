@@ -41,6 +41,11 @@
 #include "Vehicle.h"
 #include "VehicleComponent.h"
 #include "VideoManager.h"
+#include "Auth/AuthManager.h"
+#include "Auth/FlightLogManager.h"
+#include "Auth/SyncManager.h"
+#include "Auth/FlightLogLocalManager.h"
+#include <QtQml/qqml.h>
 
 #ifndef QGC_NO_SERIAL_LINK
 #include "SerialLink.h"
@@ -292,12 +297,43 @@ void QGCApplication::_initForNormalAppBoot()
     (void) _initVideo();
 
     QQuickStyle::setStyle("Basic");
+    qmlRegisterSingletonType<AuthManager>(
+    "QGroundControl.Auth", 1, 0, "AuthManager",
+    [](QQmlEngine*, QJSEngine*) -> QObject* { return AuthManager::instance(); });
+qmlRegisterSingletonType<FlightLogManager>(
+    "QGroundControl.Auth", 1, 0, "FlightLogManager",
+    [](QQmlEngine*, QJSEngine*) -> QObject* { return FlightLogManager::instance(); });
+qmlRegisterSingletonType<SyncManager>(
+    "QGroundControl.Auth", 1, 0, "SyncManager",
+    [](QQmlEngine*, QJSEngine*) -> QObject* { return SyncManager::instance(); });
+qmlRegisterSingletonType<FlightLogLocalManager>(   // ← ADD THIS
+    "QGroundControl.Auth", 1, 0, "FlightLogLocalManager",
+    [](QQmlEngine*, QJSEngine*) -> QObject* { return FlightLogLocalManager::instance(); });
+
+    connect(AuthManager::instance(), &AuthManager::loginSuccess, this, [](const QString& phoneNumber) {
+        SyncManager::instance()->syncPendingLogs(phoneNumber);
+    });
+    connect(MultiVehicleManager::instance(), &MultiVehicleManager::vehicleAdded,
+        this, [](Vehicle* v) {
+            FlightLogLocalManager::instance()->recordEvent(
+                "Vehicle Connected",
+                QString::number(v->id()),
+                v->vehicleTypeString());
+        });
+
+    connect(MultiVehicleManager::instance(), &MultiVehicleManager::vehicleRemoved,
+        this, [](Vehicle* v) {
+            FlightLogLocalManager::instance()->recordEvent(
+                "Vehicle Disconnected",
+                QString::number(v->id()), "");
+        });
     QGCCorePlugin::instance()->init();
     MAVLinkProtocol::instance()->init();
     MultiVehicleManager::instance()->init();
     _qmlAppEngine = QGCCorePlugin::instance()->createQmlApplicationEngine(this);
     QObject::connect(_qmlAppEngine, &QQmlApplicationEngine::objectCreationFailed, this, QCoreApplication::quit, Qt::QueuedConnection);
     QGCCorePlugin::instance()->createRootWindow(_qmlAppEngine);
+    QCoreApplication::processEvents();
 
     AudioOutput::instance()->init(SettingsManager::instance()->appSettings()->audioVolume(), SettingsManager::instance()->appSettings()->audioMuted());
     FollowMe::instance()->init();

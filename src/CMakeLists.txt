@@ -54,6 +54,8 @@ add_subdirectory(UI)
 add_subdirectory(Vehicle)
 add_subdirectory(VideoManager)
 add_subdirectory(Viewer3D)
+add_subdirectory(CropXplore)
+add_subdirectory(Auth)
 
 # Platform-specific
 add_subdirectory(Android)
@@ -71,6 +73,7 @@ target_sources(${CMAKE_PROJECT_NAME}
         pch.h
         QGCApplication.cc
         QGCApplication.h
+        
 )
 
 

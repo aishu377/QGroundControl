@@ -63,6 +63,11 @@ QGCCorePlugin *QGCCorePlugin::instance()
 const QVariantList &QGCCorePlugin::analyzePages()
 {
     static const QVariantList analyzeList = {
+        QVariant::fromValue(new QmlComponentInfo(       
+            tr("Flight Logs"),
+            QUrl::fromUserInput(QStringLiteral("qrc:/CropXplore/qml/FlightLogsPage.qml")),
+            QUrl::fromUserInput(QStringLiteral("qrc:/qmlimages/OnboardLogIcon.svg")),
+            nullptr, false /* requiresVehicle */)),
         QVariant::fromValue(new QmlComponentInfo(
             tr("Onboard Logs"),
             QUrl::fromUserInput(QStringLiteral("qrc:/qml/QGroundControl/AnalyzeView/OnboardLogs/OnboardLogPage.qml")),

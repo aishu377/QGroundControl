@@ -70,6 +70,9 @@ if(mavlink_ADDED)
     set_property(TARGET ${CMAKE_PROJECT_NAME} APPEND PROPERTY AUTOGEN_TARGET_DEPENDS mavlink_enums)
     target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${CMAKE_BINARY_DIR}")
 endif()
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/LibEvents
+)
 
 # ----------------------------------------------------------------------------
 # LibEvents - MAVLink event handling

@@ -76,6 +76,9 @@ public slots:
     /// Deletes any log files which are in the temp directory
     static void deleteTempLogFiles();
 
+    /// Stop current log and save it — call this on vehicle disarm
+    void stopAndSaveLog(); 
+
 private slots:
     void _vehicleCountChanged();
 

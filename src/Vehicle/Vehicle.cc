@@ -69,6 +69,7 @@
 #include "GimbalController.h"
 #include "MavlinkSettings.h"
 #include "APM.h"
+#include "AuthManager.h"
 
 #ifdef QT_DEBUG
 #include "MockLink.h"
@@ -114,7 +115,24 @@ Vehicle::Vehicle(LinkInterface*             link,
     connect(MAVLinkProtocol::instance(), &MAVLinkProtocol::mavlinkMessageStatus,   this, &Vehicle::_mavlinkMessageStatus);
 
     connect(this, &Vehicle::flightModeChanged,          this, &Vehicle::_handleFlightModeChanged);
-    connect(this, &Vehicle::armedChanged,               this, &Vehicle::_announceArmedChanged);
+    connect(this, &Vehicle::armedChanged, this, &Vehicle::_announceArmedChanged);
+
+    connect(this, &Vehicle::armedChanged, this, [this](bool armed) {
+        if (!armed && _flightTimer.isValid()) {
+            // ... existing code you already added
+        }
+        if (armed) {
+            _flightTimer.start();
+        }
+    });
+    connect(AuthManager::instance(), &AuthManager::userPhoneReady,
+            this, [this](const QString& phone) {
+        _currentPhoneNumber = phone;
+    });
+    connect(MultiVehicleManager::instance(), &MultiVehicleManager::vehicleAdded,
+            this, [](Vehicle* vehicle) {
+        vehicle->setCurrentPhoneNumber(AuthManager::instance()->currentUserId());
+    });
     connect(this, &Vehicle::flyingChanged, this, [this](bool flying){
         if (flying) {
             setInitialGCSPressure(QGCDeviceInfo::QGCPressure::instance()->pressure());

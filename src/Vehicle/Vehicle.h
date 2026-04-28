@@ -767,6 +767,7 @@ public slots:
     void _offlineFirmwareTypeSettingChanged (QVariant varFirmwareType); // Should only be used by MissionControler to set firmware from Plan file
     void _offlineVehicleTypeSettingChanged  (QVariant varVehicleType);  // Should only be used by MissionController to set vehicle type from Plan file
     Q_INVOKABLE void sendGripperAction(QGCMAVLink::GripperActions gripperOption);
+    void setCurrentPhoneNumber(const QString& phone) { _currentPhoneNumber = phone; }
 
 signals:
     void coordinateChanged              (QGeoCoordinate coordinate);
@@ -1050,6 +1051,7 @@ void _activeVehicleChanged          (Vehicle* newActiveVehicle);
 
     QElapsedTimer                   _flightTimer;
     QTimer                          _flightTimeUpdater;
+    QString                         _currentPhoneNumber;
     TrajectoryPoints*               _trajectoryPoints = nullptr;
     QmlObjectListModel              _cameraTriggerPoints;
     //QMap<QString, ADSBVehicle*>     _trafficVehicleMap;

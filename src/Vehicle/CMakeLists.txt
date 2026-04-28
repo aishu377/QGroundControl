@@ -36,7 +36,12 @@ target_sources(${CMAKE_PROJECT_NAME}
         VehicleTypes.h
 )
 
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(${CMAKE_PROJECT_NAME} 
+    PRIVATE 
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_SOURCE_DIR}/src/MAVLink/LibEvents
+        ${CMAKE_SOURCE_DIR}/src/Auth
+)
 
 # ----------------------------------------------------------------------------
 # Vehicle Subsystems

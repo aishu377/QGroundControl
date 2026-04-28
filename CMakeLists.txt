@@ -26,7 +26,6 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build type (Debug or Release)" FORCE)
     message(STATUS "No build type specified. Defaulting to Release.")
 endif()
-
 # ----------------------------------------------------------------------------
 # CMake Policy Configuration
 # ----------------------------------------------------------------------------
